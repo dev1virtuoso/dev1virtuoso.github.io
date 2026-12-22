@@ -1,6 +1,9 @@
+node_modules/
+dist/
+.pnpm-store/
+.DS_Store
+.research/
+*.log
+playwright-report/
+test-results/
 
-Website/.DS_Store
-.DS_Store
-.DS_Store
-.DS_Store
-.DS_Store
