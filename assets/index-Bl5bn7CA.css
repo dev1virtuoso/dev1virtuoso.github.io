@@ -629,11 +629,19 @@ em {
   width: 37px;
   height: 37px;
   flex-shrink: 0;
-  transition: transform 0.5s var(--ease-out);
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface-2);
+  object-fit: cover;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  transition:
+    transform 0.5s var(--ease-out),
+    border-color 0.25s ease;
 }
 
 .brand:hover .brand__mark {
-  transform: rotate(24deg);
+  border-color: var(--accent);
+  transform: rotate(-6deg) scale(1.06);
 }
 
 .brand__word {
@@ -848,6 +856,100 @@ em {
   font-size: 10px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+}
+
+.site-footer__meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 13px;
+}
+
+/* Live catalogue status */
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 25px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 450;
+  line-height: 1;
+  letter-spacing: 0.035em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.live-badge:hover {
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.live-badge:disabled {
+  cursor: wait;
+}
+
+.live-badge__dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-left: 1px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.live-badge--live {
+  color: var(--ink-soft);
+}
+
+.live-badge--live .live-badge__dot {
+  background: var(--accent);
+  box-shadow: 0 0 9px var(--accent);
+  animation: pulse-dot 2.4s ease-in-out infinite;
+}
+
+.live-badge--live > svg {
+  color: var(--accent);
+}
+
+.live-badge--cached {
+  color: var(--ink-soft);
+}
+
+.live-badge--cached .live-badge__dot {
+  background: var(--cat-blog);
+}
+
+.live-badge--cached > svg {
+  color: var(--cat-blog);
+}
+
+.live-badge--snapshot .live-badge__dot {
+  background: var(--muted);
+}
+
+.live-badge--loading > svg {
+  color: var(--accent-2);
+}
+
+.is-spinning {
+  animation: live-spin 1s linear infinite;
+}
+
+@keyframes live-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* 404 */
